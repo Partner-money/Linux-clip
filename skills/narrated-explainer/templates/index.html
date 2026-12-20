@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>__TITLE__</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <style>
+      /* ── design system (shared by every scene: these are global, scenes use var(--…) ── */
+      :root {
+        --bg: #06070c;
+        --ink: #eef2ff;
+        --ink-dim: #8b93a7;
+        --ink-faint: rgba(238, 242, 255, 0.14);
+        --ai-grad: linear-gradient(100deg, #38bdf8 0%, #6366f1 52%, #a855f7 100%);
+        --green: #4ade80;   /* only "free / success" */
+        --red: #fb7185;     /* pain, ✕, removed lines */
+        --violet: #a855f7;
+        --blue: #38bdf8;
+        --sans: "Inter", system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+        --radius: 24px;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--bg); color: var(--ink);
+        font-family: var(--sans); font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Flat background layers: a .clip element must not have children. */
+      #bg-grid {
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 80px 80px;
+        mask-image: radial-gradient(circle at 50% 48%, #000 32%, transparent 76%);
+      }
+      #bg-vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.65) 100%);
+      }
+      /* Optional accent wash for one block; animate its opacity, never visibility. */
+      #bg-zen {
+        position: absolute; inset: 0; opacity: 0;
+        background: radial-gradient(circle at 50% 60%, rgba(99, 102, 241, 0.28), transparent 62%);
+      }
+      .scene-host { position: absolute; inset: 0; }
+
+      /* ── components available to every scene ── */
+      .grad-text {
+        background: var(--ai-grad);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .eyebrow {
+        font-family: var(--mono); font-size: 28px; font-weight: 500;
+        letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-dim);
+      }
+      .panel {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--ink-faint);
+        border-radius: var(--radius);
+        backdrop-filter: blur(6px);
+      }
+      .chip {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: var(--mono); font-size: 28px; font-weight: 500;
+        padding: 18px 32px; border-radius: 999px;
+        border: 1px solid var(--ink-faint); background: rgba(255, 255, 255, 0.04);
+      }
+      .chip.green { color: var(--green); border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.08); }
+      .chip.violet { color: #c4b5fd; border-color: rgba(168, 85, 247, 0.45); background: rgba(168, 85, 247, 0.1); }
+      .chip.blue { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.1); }
+      .win-dots { display: flex; gap: 10px; }
+      .win-dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+      .oc-mark {
+        display: grid; place-items: center;
+        border-radius: 26px; background: rgba(255, 255, 255, 0.05);
+        border: 1px solid transparent;
+        background-image: linear-gradient(#0b0d16, #0b0d16), var(--ai-grad);
+        background-origin: border-box; background-clip: padding-box, border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__TOTAL__"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div id="bg-grid"></div>
+      <div id="bg-vignette"></div>
+      <div id="bg-zen"></div>
+
+      <!-- timeline:start -->
+      <!-- timeline:end -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

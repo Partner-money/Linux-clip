@@ -1,0 +1,46 @@
+<template>
+  <style>
+    /* Everything a scene owns lives inside <template>: styles, markup, script.
+       Style the scene root as #root and size it with inset — never fixed pixels. */
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+    #__ID__-eyebrow { /* ids are prefixed with the scene id: a scene cannot reach outside */ }
+    #__ID__-title {
+      font-size: 132px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      text-align: center;
+      max-width: 1400px;
+    }
+    #__ID__-sub {
+      font-size: 40px;
+      color: var(--ink-dim);
+      max-width: 1200px;
+      text-align: center;
+      line-height: 1.35;
+    }
+  </style>
+
+  <div id="root" data-composition-id="__ID__" data-width="1920" data-height="1080">
+    <div id="__ID__-eyebrow" class="clip eyebrow" data-start="0" data-duration="__DUR__">eyebrow</div>
+    <h1 id="__ID__-title" class="clip" data-start="0" data-duration="__DUR__">Заголовок</h1>
+    <p id="__ID__-sub" class="clip" data-start="0" data-duration="__DUR__">подзаголовок</p>
+  </div>
+
+  <script>
+    // Timeline key === host id === scene data-composition-id. fromTo, never from.
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#__ID__-eyebrow", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#__ID__-title", { opacity: 0, y: 34, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power4.out" }, 0.35);
+    tl.fromTo("#__ID__-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 1.1);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

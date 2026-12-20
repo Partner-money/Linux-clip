@@ -1,0 +1,17 @@
+# dependencies / toolchain (rebuilt by scripts/setup-env.sh)
+node_modules/
+.cache/
+
+# render output and local artifacts
+renders/
+*.mp4
+*.webm
+*.wav
+*.tmp.wav
+*.log
+.hyperframes/
+.DS_Store
+
+# keep project assets (voiceover mp3s, images) in git
+!assets/**/*.mp3
+!videos/**/assets/**/*.mp3

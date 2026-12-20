@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 64px;
+    }
+    #s02-heading {
+      font-size: 84px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    #s02-row {
+      display: flex;
+      gap: 24px;
+    }
+    .s02-chip {
+      font-family: var(--mono);
+      font-size: 30px;
+      font-weight: 500;
+      padding: 22px 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+    }
+    .s02-chip.green {
+      color: var(--green);
+      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(74, 222, 128, 0.08);
+    }
+    #s02-note {
+      font-family: var(--mono);
+      font-size: 24px;
+      letter-spacing: 0.2em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s02-chips" data-width="1920" data-height="1080">
+    <h2 id="s02-heading" class="clip" data-start="0" data-duration="3">Всё готово</h2>
+    <div id="s02-row" class="clip" data-start="0" data-duration="3">
+      <div class="s02-chip" id="s02-chip-a">html</div>
+      <div class="s02-chip" id="s02-chip-b">chrome</div>
+      <div class="s02-chip green" id="s02-chip-c">ffmpeg</div>
+    </div>
+    <div id="s02-note" class="clip" data-start="0" data-duration="3">1920×1080 · 30 fps · aac</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s02-heading", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0);
+    tl.fromTo("#s02-chip-a", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.45);
+    tl.fromTo("#s02-chip-b", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.75);
+    tl.fromTo("#s02-chip-c", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 1.05);
+    tl.fromTo("#s02-note", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 1.6);
+    window.__timelines["s02-chips"] = tl;
+  </script>
+</template>

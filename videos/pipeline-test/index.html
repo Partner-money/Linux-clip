@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Pipeline test</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <style>
+      :root {
+        --bg: #06070c;
+        --ink: #eef2ff;
+        --ink-dim: #8b93a7;
+        --ai-grad: linear-gradient(100deg, #38bdf8 0%, #6366f1 52%, #a855f7 100%);
+        --green: #4ade80;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Flat background layers only — the root .clip must not hold children. */
+      #bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 80px 80px;
+        mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 78%);
+      }
+      .scene-host { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="6"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div id="bg-grid"></div>
+      <div
+        id="s01-open"
+        class="scene-host"
+        data-composition-id="s01-open"
+        data-composition-src="compositions/s01-open.html"
+        data-start="0"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s02-chips"
+        class="scene-host"
+        data-composition-id="s02-chips"
+        data-composition-src="compositions/s02-chips.html"
+        data-start="3"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <audio
+        id="vo-test"
+        class="clip"
+        src="assets/vo/test.mp3"
+        data-start="0"
+        data-duration="6"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script>
+      // Root timeline stays empty on purpose: the runtime drives each scene itself.
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "linux-clip",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Video clips made with code: HyperFrames pipeline + narrated-explainer skill",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "setup": "bash scripts/setup-env.sh",
+    "doctor": "bash scripts/doctor.sh",
+    "hf": "hyperframes",
+    "hf:lint": "hyperframes lint",
+    "hf:check": "hyperframes check"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/linux-x64": "^4.1.0",
+    "@ffprobe-installer/linux-x64": "^5.2.0",
+    "@sparticuz/chromium": "^158.0.1"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "hyperframes": "^0.10.57"
+  }
+}
